@@ -29,7 +29,8 @@ jobs:
       - name: Mise a jour de Vite et du plugin PWA
         run: |
           npm install --save-dev vite@^6.4.4 vite-plugin-pwa@^1.0.0
-          npm audit fix
+          # Les alertes sans correctif amont ne bloquent pas : elles figurent dans le rapport.
+          npm audit fix || echo "Certaines alertes n ont pas encore de correctif amont."
 
       - name: Verification de la compilation
         run: npm run build
